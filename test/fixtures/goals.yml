@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  target_protein: 1
+  target_fat: 1
+  target_carb: 1
+  target_calories: 1
+
+two:
+  user: two
+  target_protein: 1
+  target_fat: 1
+  target_carb: 1
+  target_calories: 1
