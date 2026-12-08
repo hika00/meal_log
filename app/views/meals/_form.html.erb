@@ -1,0 +1,48 @@
+<%= form_with model: @meal do |f| %>
+
+  <% if @meal.errors.any? %>
+    <ul>
+      <% @meal.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= f.label :recorded_on, "日付" %>
+    <%= f.date_field :recorded_on %>
+  </div>
+
+  <div>
+    <%= f.label :eaten_at, "時間" %>
+    <%= f.time_select :eaten_at %>
+  </div>
+
+  <div>
+    <%= f.label :meal_type, "食事区分" %>
+    <%= f.select :meal_type, ["朝食", "昼食", "夕食", "間食"], { prompt: "選択してください" } %>
+  </div>
+
+  <div>
+    <%= f.label :name, "食事内容" %>
+    <%= f.text_area :name, rows: 3 %>
+  </div>
+
+  <p>栄養素</p>
+  <div>
+    <%= f.label :protein, "たんぱく質" %>
+    <%= f.number_field :protein, min: 0, step: 0.1 %>
+  </div>
+
+  <div>
+    <%= f.label :fat, "脂質" %>
+    <%= f.number_field :fat, min: 0, step: 0.1 %>
+  </div>
+
+  <div>
+    <%= f.label :carb, "炭水化物" %>
+    <%= f.number_field :carb, step: "any" %>
+  </div>
+
+  <%= f.submit(meal.persisted? ? "更新する" : "登録する") %>
+<% end %>

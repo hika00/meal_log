@@ -1,0 +1,27 @@
+<h2>トレーニー向け食事記録アプリ</h2>
+
+<%= link_to "← 前日",meals_path(date: @prev_date) %>
+
+<% days = %w[日 月 火 水 木 金 土] %>
+<p><%= @date.strftime("%-m月%-d日") %> （<%= days[@date.wday] %>） </p>
+<%= link_to "翌日 →",meals_path(date: @next_date) %>
+
+<h2>1日の合計摂取量</h2>
+  <ul>
+    <li>たんぱく質（P）:<%= @total_protein || 0 %>g
+    /<%= @target_protein %>g → あと <%= @target_protein - @total_protein %>g</li>
+    
+    <li>脂質（F） :<%= @total_fat || 0 %> g
+    /<%= @target_fat %>g → あと <%= @target_fat - @total_fat %>g</li>
+
+    <li>炭水化物（C） :<%= @total_carb || 0 %> g
+    /<%= @target_carb %>g → あと <%= @target_carb - @total_carb %>g</li>
+
+    <li>カロリー:<%= @total_calories || 0 %> kcal
+    /<%= @target_calories %>kcal → あと <%= @target_calories - @total_calories %>kcal</li>
+  </ul>
+
+<h2>食事一覧</h2>
+
+
+
