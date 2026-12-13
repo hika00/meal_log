@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_160922) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_10_155023) do
   create_table "goals", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "target_protein"
@@ -26,7 +26,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_160922) do
     t.integer "user_id", null: false
     t.date "recorded_on"
     t.time "eaten_at"
-    t.integer "meal_type"
+    t.string "meal_type"
     t.string "name"
     t.float "protein"
     t.float "fat"

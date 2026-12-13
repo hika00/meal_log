@@ -6,22 +6,70 @@
 <p><%= @date.strftime("%-m月%-d日") %> （<%= days[@date.wday] %>） </p>
 <%= link_to "翌日 →",meals_path(date: @next_date) %>
 
-<h2>1日の合計摂取量</h2>
-  <ul>
-    <li>たんぱく質（P）:<%= @total_protein || 0 %>g
-    /<%= @target_protein %>g → あと <%= @target_protein - @total_protein %>g</li>
+<h2>1日の合計摂取量</h2>  
+
+<%
+  cal_total  = (@total_calories || 0).to_i
+  cal_target = (@target_calories || 0).to_i
+  cal_rem    = cal_target - cal_total
+  cal_rate   = cal_target.positive? ? ((cal_total.to_f / cal_target) * 100).round(1) : 0.0
+  bar_width  = [[cal_rate, 0.0].max, 100.0].min
+  bar_color  = cal_rate > 100 ? "bg-warning" : "bg-success"
+%>
+
+<ul class="list-unstyled">
+  <li class="mb-1">
+    たんぱく質（P）: <%= @total_protein || 0 %> g / <%= @target_protein %> g 
+  </li>
     
-    <li>脂質（F） :<%= @total_fat || 0 %> g
-    /<%= @target_fat %>g → あと <%= @target_fat - @total_fat %>g</li>
+  <li class="mb-1">
+    脂質（F） : <%= @total_fat || 0 %> g / <%= @target_fat %> g 
+  </li>
 
-    <li>炭水化物（C） :<%= @total_carb || 0 %> g
-    /<%= @target_carb %>g → あと <%= @target_carb - @total_carb %>g</li>
+  <li class="mb-1">
+    炭水化物（C） : <%= @total_carb || 0 %> g / <%= @target_carb %> g 
+  </li>
 
-    <li>カロリー:<%= @total_calories || 0 %> kcal
-    /<%= @target_calories %>kcal → あと <%= @target_calories - @total_calories %>kcal</li>
+  <li class="mt-2">
+    <div class="mb-1">
+      カロリー : <%= cal_total %> kcal
+      / <%= cal_target %> kcal → 
+      <% if cal_rem >= 0 %>
+        あと <%= cal_rem %>kcal
+      <% else %>
+        <%= cal_rem.abs %> kcal 超過
+      <% end %>
+      <strong> （<%= cal_rate %>%） </strong>
+    </div>
+    <div class="progress" style="height: 14px; max-width: 320px;">
+      <div class="progress-bar <%= bar_color %>"
+        role="progress-bar"
+        style="width: <%= bar_width %>%;"
+  </li>
   </ul>
 
 <h2>食事一覧</h2>
 
+<%= link_to "食事記録を追加", new_meal_path(date: @date) %>
 
-
+<% if @meals.any? %>
+  <% @meals.each do |meal| %>
+    <div>
+      <% meal_type_labels = {
+        "0" => "朝食",
+        "1" => "昼食",
+        "2" => "夕食",
+        "3" => "間食"
+      }
+      display_meal_type = meal_type_labels[meal.meal_type.to_s] || meal.meal_type %>
+      <span><%= meal.meal_type %></span>
+      <span>P: <%= meal.protein %></span>
+      <span>F: <%= meal.fat %></span>
+      <span>C: <%= meal.carb %></span>
+      <span>カロリー: <%= meal.calories %> kcal </span>
+      <%= link_to "詳細", meal_path(meal) %>
+    </div>
+  <% end %>
+<% else %>
+  <p>この日の食事記録はまだありません。</p>
+<% end %>

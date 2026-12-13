@@ -1,0 +1,25 @@
+<h2>食事記録の詳細</h2>
+
+<p>
+  <%= @meal.recorded_on&.strftime("%-m月%-d日") %>
+  <%= @meal.eaten_at&.strftime("%H時%M分") %>
+</p>
+
+<p><% meal_type_labels = {
+          "0" => "朝食",
+          "1" => "昼食",
+          "2" => "夕食",
+          "3" => "間食"
+        }
+        display_meal_type = meal_type_labels[@meal.meal_type.to_s] || @meal.meal_type %>
+        <span><%= display_meal_type %></span></p>
+
+<p><%= @meal.name %></p>
+<p>たんぱく質 <%= @meal.protein %> g</p>
+<p>脂質 <%= @meal.fat %> g</p>
+<p>炭水化物 <%= @meal.carb %> g</p>
+<p>カロリー <%= @meal.calories %> kcal</p>
+
+<%= link_to "編集", edit_meal_path(@meal) %>
+<%= link_to "戻る", meals_path %>
+

@@ -51,6 +51,10 @@ class MealsController < ApplicationController
     end
   end
 
+  def show
+    @meal = Meal.find(params[:id])
+  end
+
   private
 
   #Deviseを入れたら削除
