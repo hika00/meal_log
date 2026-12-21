@@ -1,0 +1,36 @@
+<h2>目標設定</h2>
+
+<% if @goal.errors.any? %>
+  <ul>
+    <% @goal.errors.full_messages.each do |msg| %>
+      <li><%= msg %></li>
+    <% end %>
+  </ul>
+<% end %> 
+
+<%= form_with model: @goal, url: goal_path, method: :patch do |f| %>
+
+  <div>
+    <%= f.label :target_protein, "たんぱく質" %>
+    <%= f.number_field :target_protein %>
+  </div>
+
+  <div>
+    <%= f.label :target_fat, "脂質" %>
+    <%= f.number_field :target_fat %>
+  </div>
+
+  <div>
+    <%= f.label :target_carb, "炭水化物" %>
+    <%= f.number_field :target_carb %>
+  </div>
+
+  <div>
+    <%= f.label :target_calories, "カロリー" %>
+    <%= f.number_field :target_calories %>
+  </div>
+
+  <%= f.submit "更新する" %>
+<% end %>
+
+<%= link_to "戻る", (request.referer || meals_path) %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_10_155023) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_13_093425) do
   create_table "goals", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "target_protein"
@@ -43,6 +43,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_10_155023) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
   add_foreign_key "goals", "users"

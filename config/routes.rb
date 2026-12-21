@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   end
 
   resources :meals
+  resource :goal, only: [:edit, :update]
 
   root "meals#index"
 
