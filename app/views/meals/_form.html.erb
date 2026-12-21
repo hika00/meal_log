@@ -41,8 +41,11 @@
 
   <div>
     <%= f.label :carb, "炭水化物" %>
-    <%= f.number_field :carb, step: "any" %>
+    <%= f.number_field :carb, min: 0, step: 0.1 %>
   </div>
 
   <%= f.submit(meal.persisted? ? "更新する" : "登録する") %>
+
 <% end %>
+
+  <%= link_to "戻る", (request.referer || meals_path) %>

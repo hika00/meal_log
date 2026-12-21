@@ -31,10 +31,10 @@ class MealsController < ApplicationController
 
     goal = current_user&.goal
 
-    @target_protein = goal&.protein || 150.0
-    @target_fat = goal&.fat || 50.0
-    @target_carb = goal&.carb || 250.0
-    @target_calories = goal&.calories || 2050.0
+    @target_protein = goal&.target_protein || 150.0
+    @target_fat = goal&.target_fat || 50.0
+    @target_carb = goal&.target_carb || 250.0
+    @target_calories = goal&.target_calories || 2050.0
   end
 
   def edit

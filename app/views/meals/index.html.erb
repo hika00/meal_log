@@ -1,10 +1,13 @@
 <h2>トレーニー向け食事記録アプリ</h2>
 
-<%= link_to "← 前日",meals_path(date: @prev_date) %>
+<%= link_to "目標設定", edit_goal_path %>
+
+
+<%= link_to "← 前日", meals_path(date: @prev_date) %>
 
 <% days = %w[日 月 火 水 木 金 土] %>
 <p><%= @date.strftime("%-m月%-d日") %> （<%= days[@date.wday] %>） </p>
-<%= link_to "翌日 →",meals_path(date: @next_date) %>
+<%= link_to "翌日 →", meals_path(date: @next_date) %>
 
 <h2>1日の合計摂取量</h2>  
 
