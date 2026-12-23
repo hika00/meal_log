@@ -55,6 +55,14 @@ class MealsController < ApplicationController
     @meal = Meal.find(params[:id])
   end
 
+  def destroy
+    @meal = Meal.find(params[:id])
+    back_date = @meal.recorded_on || Date.current
+    @meal.destroy
+
+    redirect_to meals_path(date: back_date), notice: "削除しました", status: :see_other
+  end
+
   private
 
   #Deviseを入れたら削除
