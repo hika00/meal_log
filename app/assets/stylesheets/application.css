@@ -1,15 +1,39 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+:root {
+  --meal-teal: #2f6f5e;
+  --meal-teal-dark: #255a4c;
+}
+
+.bg-teal {
+  background-color: var(--meal-teal) !important;
+}
+
+.text-teal {
+  color: var(--meal-teal) !important;
+}
+
+.btn-teal {
+  background-color: var(--meal-teal);
+  border-color: var(--meal-teal);
+  color: #fff;
+}
+
+.btn-teal:hover {
+  background-color: var(--meal-teal-dark);
+  border-color: var(--meal-teal-dark);
+  color: #fff;
+}
+
+.btn-outline-teal {
+  border-color: var(--meal-teal);
+  color: var(--meal-teal);
+}
+
+.btn-outline-teal:hover {
+  background-color: var(--meal-teal);
+  border-color: var(--meal-teal);
+  color: #fff;
+}
+
+.badge.bg-teal.bg-opacity-10 {
+  background-color: rgba(47, 111, 94, 0.12) !important;
+}

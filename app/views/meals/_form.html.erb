@@ -1,51 +1,112 @@
-<%= form_with model: @meal do |f| %>
+<%
+  default_date = @meal.recorded_on || @date || Date.current
+  submit_label = @meal.persisted? ? "更新する" : "登録する"
+%>
 
-  <% if @meal.errors.any? %>
-    <ul>
-      <% @meal.errors.full_messages.each do |msg| %>
-        <li><%= msg %></li>
+<div class="container py-4" style="max-width: 780px;">
+  <%# 戻るリンク %>
+  <div class="mb-3">
+    <%= link_to "← トップページに戻る", meals_path(date: default_date), class: "small text-decoration-none text-muted" %>
+  </div>
+
+  <%# 食事記録カード %>
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <div class="border-bottom pb-3 mb-4">
+        <h1 class="h5 mb-1 fw-bold text-dark">食事記録の追加・編集</h1>
+        <p class="small text-muted mb-0">
+          食事の内容と摂取したPFC（たんぱく質・脂質・炭水化物）を入力してください。カロリーはPFCから自動計算されます。
+        </p>
+      </div>
+
+      <% if @meal.errors.any? %>
+        <div class="alert alert-danger small mb-4">
+          <ul class="mb-0 ps-3">
+            <% @meal.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
       <% end %>
-    </ul>
-  <% end %>
 
-  <div>
-    <%= f.label :recorded_on, "日付" %>
-    <%= f.date_field :recorded_on %>
+      <%= form_with model: @meal, local: true do |f| %>
+        <%# 1行目：食事区分 / 日付 / 時刻 %>
+        <div class="row g-3 mb-4">
+          <div class="col-12 col-md-4">
+            <%= f.label :meal_type, "食事区分", class: "form-label small fw-semibold text-dark" %>
+            <%= f.select :meal_type, ["朝食", "昼食", "夕食", "間食"], { prompt: "選択してください" }, class: "form-select py-2" %>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <%= f.label :recorded_on, "日付", class: "form-label small fw-semibold text-dark" %>
+            <%= f.date_field :recorded_on, value: default_date, class: "form-control py-2" %>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <%= f.label :eaten_at, "時間", class: "form-label small fw-semibold text-dark" %>
+            <div class="d-flex gap-1">
+              <%= f.time_select :eaten_at, {}, { class: "form-select py-2" } %>
+            </div>
+          </div>
+        </div>
+
+        <%# 食事内容 %>
+        <div class="mb-4">
+          <%= f.label :name, "食事内容", class: "form-label small fw-semibold text-dark" %>
+          <%= f.text_area :name, rows: 3, class: "form-control py-2", placeholder: "鶏胸肉のグリルと玄米ご飯、ブロッコリー" %>
+          <div class="form-text small text-muted">食べた料理名やメニュー名を入力してください</div>
+        </div>
+
+        <%# 栄養素の入力（PFC） %>
+        <div class="border-top pt-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h6 mb-0 fw-bold text-dark">栄養素の入力（PFC）</h2>
+            <span class="small text-muted">推定カロリー: <strong id="calc-calories" class="text-dark">0</strong> kcal</span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <%= f.label :protein, "たんぱく質 (g)", class: "form-label small fw-semibold text-dark" %>
+              <%= f.number_field :protein, min: 0, step: 0.1, class: "form-control py-2 pfc-input" %>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <%= f.label :fat, "脂質 (g)", class: "form-label small fw-semibold text-dark" %>
+              <%= f.number_field :fat, min: 0, step: 0.1, class: "form-control py-2 pfc-input" %>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <%= f.label :carb, "炭水化物 (g)", class: "form-label small fw-semibold text-dark" %>
+              <%= f.number_field :carb, step: "any", class: "form-control py-2 pfc-input" %>
+            </div>
+          </div>
+        </div>
+
+        <%# アクションボタン %>
+        <div class="border-top pt-4 d-flex justify-content-end gap-2">
+          <%= link_to "キャンセル", meals_path(date: default_date), class: "btn btn-outline-secondary px-4" %>
+          <%= f.submit submit_label, class: "btn btn-teal text-white px-4 fw-semibold" %>
+        </div>
+      <% end %>
+    </div>
   </div>
+</div>
 
-  <div>
-    <%= f.label :eaten_at, "時間" %>
-    <%= f.time_select :eaten_at %>
-  </div>
+<script>
+  (() => {
+    const updateCalories = () => {
+      const p = parseFloat(document.getElementById("meal_protein")?.value) || 0;
+      const f = parseFloat(document.getElementById("meal_fat")?.value) || 0;
+      const c = parseFloat(document.getElementById("meal_carb")?.value) || 0;
+      const kcal = Math.round(p * 4 + f * 9 + c * 4);
+      const el = document.getElementById("calc-calories");
+      if (el) el.textContent = kcal;
+    };
 
-  <div>
-    <%= f.label :meal_type, "食事区分" %>
-    <%= f.select :meal_type, ["朝食", "昼食", "夕食", "間食"], { prompt: "選択してください" } %>
-  </div>
-
-  <div>
-    <%= f.label :name, "食事内容" %>
-    <%= f.text_area :name, rows: 3 %>
-  </div>
-
-  <p>栄養素</p>
-  <div>
-    <%= f.label :protein, "たんぱく質" %>
-    <%= f.number_field :protein, min: 0, step: 0.1 %>
-  </div>
-
-  <div>
-    <%= f.label :fat, "脂質" %>
-    <%= f.number_field :fat, min: 0, step: 0.1 %>
-  </div>
-
-  <div>
-    <%= f.label :carb, "炭水化物" %>
-    <%= f.number_field :carb, min: 0, step: 0.1 %>
-  </div>
-
-  <%= f.submit(meal.persisted? ? "更新する" : "登録する") %>
-
-<% end %>
-
-  <%= link_to "戻る", (request.referer || meals_path) %>
+    document.addEventListener("turbo:load", updateCalories);
+    document.addEventListener("DOMContentLoaded", updateCalories);
+    document.addEventListener("input", (e) => {
+      if (e.target.classList.contains("pfc-input")) updateCalories();
+    });
+  })();
+</script>

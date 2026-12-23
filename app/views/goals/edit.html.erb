@@ -1,36 +1,57 @@
-<h2>目標設定</h2>
-
-<% if @goal.errors.any? %>
-  <ul>
-    <% @goal.errors.full_messages.each do |msg| %>
-      <li><%= msg %></li>
-    <% end %>
-  </ul>
-<% end %> 
-
-<%= form_with model: @goal, url: goal_path, method: :patch do |f| %>
-
-  <div>
-    <%= f.label :target_protein, "たんぱく質" %>
-    <%= f.number_field :target_protein %>
+<div class="container py-4" style="max-width: 780px;">
+  <%# 戻るリンク %>
+  <div class="mb-3">
+    <%= link_to "← トップページに戻る", (request.referer || meals_path), class: "small text-decoration-none text-muted" %>
   </div>
 
-  <div>
-    <%= f.label :target_fat, "脂質" %>
-    <%= f.number_field :target_fat %>
+  <%# 目標設定カード %>
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <div class="border-bottom pb-3 mb-4">
+        <h2 class="h5 mb-1 fw-bold text-dark">目標設定</h2>
+        <p class="small text-muted mb-0">
+          1日あたりの目標カロリーとPFC（たんぱく質・脂質・炭水化物）を設定してください。
+        </p>
+      </div>
+
+      <% if @goal.errors.any? %>
+        <div class="alert alert-danger small mb-4">
+          <ul class="mb-0 ps-3">
+            <% @goal.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with model: @goal, url: goal_path, method: :patch do |f| %>
+        <div class="row g-4 mb-4">
+          <div class="col-12 col-md-6">
+            <%= f.label :target_calories, "目標カロリー (kcal)", class: "form-label small fw-semibold text-dark" %>
+            <%= f.number_field :target_calories, class: "form-control py-2", min: 0, step: 1 %>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <%= f.label :target_protein, "目標たんぱく質 (g)", class: "form-label small fw-semibold text-dark" %>
+            <%= f.number_field :target_protein, class: "form-control py-2", min: 0, step: 0.1 %>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <%= f.label :target_fat, "目標脂質 (g)", class: "form-label small fw-semibold text-dark" %>
+            <%= f.number_field :target_fat, class: "form-control py-2", min: 0, step: 0.1 %>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <%= f.label :target_carb, "目標炭水化物 (g)", class: "form-label small fw-semibold text-dark" %>
+            <%= f.number_field :target_carb, class: "form-control py-2", min: 0, step: 0.1 %>
+          </div>
+        </div>
+
+        <div class="border-top pt-4 d-flex justify-content-end gap-2">
+          <%= link_to "戻る", (request.referer || meals_path), class: "btn btn-outline-secondary px-4" %>
+          <%= f.submit "更新する", class: "btn btn-teal text-white px-4 fw-semibold" %>
+        </div>
+      <% end %>
+    </div>
   </div>
-
-  <div>
-    <%= f.label :target_carb, "炭水化物" %>
-    <%= f.number_field :target_carb %>
-  </div>
-
-  <div>
-    <%= f.label :target_calories, "カロリー" %>
-    <%= f.number_field :target_calories %>
-  </div>
-
-  <%= f.submit "更新する" %>
-<% end %>
-
-<%= link_to "戻る", (request.referer || meals_path) %>
+</div>

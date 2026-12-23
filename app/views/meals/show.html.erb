@@ -1,25 +1,91 @@
-<h2>食事記録の詳細</h2>
+<%
+  meal_type_labels = {
+    "0" => "朝食", "breakfast" => "朝食",
+    "1" => "昼食", "lunch"     => "昼食",
+    "2" => "夕食", "dinner"    => "夕食",
+    "3" => "間食", "snack"     => "間食"
+  }
+  key = @meal.meal_type.to_s
+  display_meal_type = meal_type_labels[key] || key.presence || "未設定"
+  back_date = @meal.recorded_on || Date.current
+%>
 
-<p>
-  <%= @meal.recorded_on&.strftime("%-m月%-d日") %>
-  <%= @meal.eaten_at&.strftime("%H時%M分") %>
-</p>
+<div class="container py-4" style="max-width: 920px;">
+  <%# 戻るリンク %>
+  <div class="mb-3">
+    <%= link_to "← トップページに戻る", meals_path(date: back_date), class: "small text-decoration-none text-teal fw-semibold" %>
+  </div>
 
-<p><% meal_type_labels = {
-          "0" => "朝食",
-          "1" => "昼食",
-          "2" => "夕食",
-          "3" => "間食"
-        }
-        display_meal_type = meal_type_labels[@meal.meal_type.to_s] || @meal.meal_type %>
-        <span><%= display_meal_type %></span></p>
+  <%# 詳細カード %>
+  <div class="card border shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <%# ヘッダー行 %>
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 border-bottom pb-4 mb-4">
+        <div>
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="badge bg-teal bg-opacity-10 text-teal fw-semibold px-2 py-1">
+              <%= display_meal_type %>
+            </span>
+            <span class="small text-muted">
+              <%= @meal.recorded_on&.strftime("%Y年%-m月%-d日") %>
+              <% if @meal.eaten_at.present? %>
+                <%= @meal.eaten_at.strftime("%H:%M") %>
+              <% end %>
+            </span>
+          </div>
+          <h1 class="h3 mb-0 fw-bold text-dark">
+            <%= @meal.name.presence || "食事記録の詳細" %>
+          </h1>
+        </div>
 
-<p><%= @meal.name %></p>
-<p>たんぱく質 <%= @meal.protein %> g</p>
-<p>脂質 <%= @meal.fat %> g</p>
-<p>炭水化物 <%= @meal.carb %> g</p>
-<p>カロリー <%= @meal.calories %> kcal</p>
+        <div class="d-flex gap-2">
+          <%= link_to "編集する", edit_meal_path(@meal), class: "btn btn-outline-teal px-3 fw-semibold" %>
+          <%= link_to "削除する", meal_path(@meal),
+                data: { turbo_method: :delete, turbo_confirm: "この食事記録を削除しますか？" },
+                class: "btn btn-outline-danger px-3 fw-semibold" %>
+        </div>
+      </div>
 
-<%= link_to "編集", edit_meal_path(@meal) %>
-<%= link_to "戻る", meals_path %>
+      <%# 栄養素の合計（4列） %>
+      <h2 class="h6 fw-bold text-dark mb-3">栄養素の合計</h2>
 
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <div class="border rounded-3 p-3 h-100 bg-light bg-opacity-50">
+            <div class="small text-muted mb-1">カロリー</div>
+            <div class="fs-4 fw-bold text-dark">
+              <%= @meal.calories %> <span class="fs-6 fw-normal">kcal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="border rounded-3 p-3 h-100 bg-light bg-opacity-50">
+            <div class="small text-muted mb-1">たんぱく質</div>
+            <div class="fs-4 fw-bold text-teal">
+              <%= @meal.protein %> <span class="fs-6 fw-normal text-dark">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="border rounded-3 p-3 h-100 bg-light bg-opacity-50">
+            <div class="small text-muted mb-1">脂質</div>
+            <div class="fs-4 fw-bold text-dark">
+              <%= @meal.fat %> <span class="fs-6 fw-normal">g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="border rounded-3 p-3 h-100 bg-light bg-opacity-50">
+            <div class="small text-muted mb-1">炭水化物</div>
+            <div class="fs-4 fw-bold text-dark">
+              <%= @meal.carb %> <span class="fs-6 fw-normal">g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
