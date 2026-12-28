@@ -1,5 +1,6 @@
 class MealsController < ApplicationController
-  #before_action :authenticate_user!
+  before_action :authenticate_user!
+  before_action :set_meal, only: %i[show edit update destroy]
 
   def new
     @meal = Meal.new
@@ -38,12 +39,9 @@ class MealsController < ApplicationController
   end
 
   def edit
-    @meal = Meal.find(params[:id]) # Devise入れたらcurrent_userに修正
   end
 
   def update
-    @meal = Meal.find(params[:id]) # Devise入れたらcurrent_userに修正
-
     if @meal.update(meal_params)
       redirect_to meals_path(date: @meal.recorded_on), notice: "食事記録を更新しました"
     else
@@ -52,11 +50,9 @@ class MealsController < ApplicationController
   end
 
   def show
-    @meal = Meal.find(params[:id])
   end
 
   def destroy
-    @meal = Meal.find(params[:id])
     back_date = @meal.recorded_on || Date.current
     @meal.destroy
 
@@ -65,11 +61,9 @@ class MealsController < ApplicationController
 
   private
 
-  #Deviseを入れたら削除
-  def current_user
-    @current_user ||= User.first
+  def set_meal
+    @meal = current_user.meals.find(params[:id])
   end
-  #ここまで削除
 
   def meal_params
     params.require(:meal).permit(:recorded_on, :eaten_at, :meal_type, :name, :protein, :fat, :carb, :calories)

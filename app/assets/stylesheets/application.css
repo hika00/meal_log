@@ -37,3 +37,125 @@
 .badge.bg-teal.bg-opacity-10 {
   background-color: rgba(47, 111, 94, 0.12) !important;
 }
+
+.auth-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 36px 32px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0;
+}
+
+.auth-divider {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 20px 0;
+}
+
+.auth-divider--bottom {
+  margin: 24px 0 16px;
+}
+
+.auth-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.auth-input {
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.auth-remember {
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.auth-btn-primary {
+  background-color: var(--meal-teal);
+  border-color: var(--meal-teal);
+  color: #fff;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.auth-btn-primary:hover {
+  background-color: var(--meal-teal-dark);
+  border-color: var(--meal-teal-dark);
+  color: #fff;
+}
+
+.auth-btn-guest {
+  background-color: #fff;
+  border: 1px solid var(--meal-teal);
+  color: var(--meal-teal);
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.auth-btn-guest:hover {
+  background-color: rgba(47, 111, 94, 0.08);
+  color: var(--meal-teal-dark);
+}
+
+.auth-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.auth-link-primary {
+  color: var(--meal-teal);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link-primary:hover {
+  text-decoration: underline;
+}
+
+.auth-link-muted {
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.auth-link-muted:hover {
+  text-decoration: underline;
+}
+
+.auth-note {
+  color: #6b7280;
+  text-decoration: none;
+  cursor: default;
+}
+
+.auth-note:hover {
+  color: #6b7280;
+  text-decoration: none;
+}
