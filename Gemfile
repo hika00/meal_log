@@ -9,7 +9,7 @@ gem "stimulus-rails"
 gem "jbuilder"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
-gem "json", "~> 2.7"
+gem "json", "~> 3.3"
 gem "devise"
 
 group :development, :test do
